@@ -28,7 +28,6 @@ body {
     position: relative;
 }
 
-/* მუქი ფენა ფონზე, რომ ტექსტი იდეალურად იკითხებოდეს */
 body::before {
     content: "";
     position: fixed;
@@ -37,28 +36,22 @@ body::before {
     z-index: -1;
 }
 
-/* 4 სხვადასხვა ფონი გვერდების მიხედვით */
 body.bg-home {
-    /* ულამაზესი ბუნება და მთის სერპანტინი */
     background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=85');
 }
 
 body.bg-m3 {
-    /* M3 F80 - ღამის ნეონი და ტრასა */
     background-image: url('https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1920&q=85');
 }
 
 body.bg-m5f90 {
-    /* M5 F90 - აგრესიული ქალაქის ღამე */
     background-image: url('https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?auto=format&fit=crop&w=1920&q=85');
 }
 
 body.bg-m5f10 {
-    /* M5 F10 - კლასიკური მუქი ასფალტი */
     background-image: url('https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1920&q=85');
 }
 
-/* ზედა მინის პანელი (Navbar) */
 header {
     padding: 20px 5%;
     position: sticky;
@@ -130,7 +123,6 @@ header {
     cursor: pointer;
 }
 
-/* მთავარი კონტეინერი და გვერდების ანიმაცია */
 main {
     max-width: 1250px;
     width: 90%;
@@ -157,7 +149,6 @@ main {
     }
 }
 
-/* მინის ბარათი (Hero / Content Box) */
 .glass-box {
     background: var(--glass-bg);
     backdrop-filter: blur(20px);
@@ -191,6 +182,13 @@ h1 {
     -webkit-text-fill-color: transparent;
 }
 
+.section-subtitle {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 6px 0 16px;
+}
+
 .subtitle {
     font-size: 1.15rem;
     color: #cbd5e1;
@@ -199,7 +197,6 @@ h1 {
     margin-bottom: 35px;
 }
 
-/* ლამაზი ლინკ-ღილაკები */
 .btn-group {
     display: flex;
     flex-wrap: wrap;
@@ -226,7 +223,6 @@ h1 {
     box-shadow: 0 10px 25px rgba(230, 57, 70, 0.5);
 }
 
-/* მონაცემების ბადე (Specs) */
 .specs-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -258,8 +254,22 @@ h1 {
 }
 
 .spec-card strong {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     color: #fff;
+    display: block;
+}
+
+.card-desc {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.bmw-extra-section {
+    margin-top: 34px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .model-showcase {
@@ -285,7 +295,6 @@ footer {
     font-size: 0.9rem;
 }
 
-/* Responsive (მობილური ვერსია) */
 @media (max-width: 900px) {
     .model-showcase {
         grid-template-columns: 1fr;
