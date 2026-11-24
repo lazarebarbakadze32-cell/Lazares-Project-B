@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BMW M-Universe project by Lazare: BMW history, M3 F80, M5 F90, M5 F10 specifications, racing in Georgia, login/register and contact form.">
+    <meta name="keywords" content="BMW, BMW M3 F80, BMW M5 F90, BMW M5 F10, BMW history, racing in Georgia, Lazare">
+    <meta name="author" content="Lazare">
+    <meta name="robots" content="index, follow">
     <title>BMW M-Universe | ბუნება და სიჩქარე</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -37,7 +41,7 @@
                     <a href="#m5f10" class="glow-btn">BMW M5 F10-ზე გადასვლა →</a>
                 </div>
 
-                <!-- HOME EXTRA: MAIN BMW HISTORY, CREATOR & RACING IN GEORGIA (ENGLISH LETTERS) -->
+                <!-- MAIN BMW HISTORY, CREATOR & RACING IN GEORGIA -->
                 <div class="bmw-extra-section">
                     <span class="tag">MAIN BMW HISTORY & CREATORS</span>
                     <h2 class="section-subtitle">Who Invented & Founded BMW — Main History</h2>
@@ -68,7 +72,7 @@
                     </div>
                 </div>
 
-                <!-- HOME EXTRA 1: M-DNA & PHILOSOPHY -->
+                <!-- M-DNA & PHILOSOPHY -->
                 <div class="bmw-extra-section">
                     <span class="tag">BMW M DNA & ENGINEERING</span>
                     <h2 class="section-subtitle">რატომ არის BMW M განსაკუთრებული?</h2>
@@ -99,7 +103,7 @@
                     </div>
                 </div>
 
-                <!-- HOME EXTRA 2: M HISTORY TIMELINE -->
+                <!-- M HISTORY TIMELINE -->
                 <div class="bmw-extra-section">
                     <span class="tag">HERITAGE & TIMELINE</span>
                     <h2 class="section-subtitle">BMW M-ის ევოლუციის მთავარი ეტაპები</h2>
@@ -135,7 +139,7 @@
                     </div>
                 </div>
 
-                <!-- HOME EXTRA 3: COMPARISON TABLE -->
+                <!-- COMPARISON TABLE -->
                 <div class="bmw-extra-section">
                     <span class="tag">QUICK COMPARISON</span>
                     <h2 class="section-subtitle">სამივე ლეგენდის სწრაფი შედარება</h2>
@@ -180,6 +184,49 @@
                         </table>
                     </div>
                 </div>
+
+                <!-- ADDED FORM SECTION: REGISTER / LOG IN & CONTACT US -->
+                <div class="bmw-extra-section">
+                    <span class="tag">ACCOUNT & CONTACT</span>
+                    <h2 class="section-subtitle">Register / Log in & Contact Us</h2>
+                    <p class="section-lead">
+                        შემოუერთდი BMW M-კლუბს: გაიარე რეგისტრაცია ან შესვლა, ან გამოგვიგზავნე შეტყობინება კონტაქტის ფორმით.
+                    </p>
+
+                    <div class="forms-grid">
+                        <!-- Register / Log in Form -->
+                        <form class="form-card" onsubmit="event.preventDefault(); alert('მოთხოვნა მიღებულია (Register / Log in)!');">
+                            <h3>Register / Log in</h3>
+                            <label for="auth-user">Username ან Email</label>
+                            <input id="auth-user" type="text" placeholder="მაგ: lazare.bmw@example.com" required>
+
+                            <label for="auth-pass">Password</label>
+                            <input id="auth-pass" type="password" placeholder="••••••••" required>
+
+                            <div class="form-actions">
+                                <button type="submit" class="glow-btn form-btn">Log in</button>
+                                <button type="submit" class="glow-btn form-btn secondary-btn">Register</button>
+                            </div>
+                        </form>
+
+                        <!-- Contact Us Form -->
+                        <form class="form-card" onsubmit="event.preventDefault(); alert('შეტყობინება გაიგზავნა (Contact Us)!');">
+                            <h3>Contact Us</h3>
+                            <label for="contact-name">სახელი</label>
+                            <input id="contact-name" type="text" placeholder="შენი სახელი" required>
+
+                            <label for="contact-email">Email</label>
+                            <input id="contact-email" type="email" placeholder="name@example.com" required>
+
+                            <label for="contact-msg">შეტყობინება</label>
+                            <textarea id="contact-msg" rows="3" placeholder="დაწერე შენი კითხვა ან იდეა..." required></textarea>
+
+                            <div class="form-actions">
+                                <button type="submit" class="glow-btn form-btn">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -208,7 +255,7 @@
                     <div class="spec-card"><span>წამყვანი</span><strong>RWD (უკანა)</strong></div>
                 </div>
 
-                <!-- M3 EXTRA 1: DEEP TECHNICAL BREAKDOWN -->
+                <!-- DEEP TECHNICAL BREAKDOWN -->
                 <div class="bmw-extra-section">
                     <span class="tag">S55 ENGINE & CHASSIS TECH</span>
                     <h2 class="section-subtitle">ტექნიკური ანატომია: რა იმალება კაპოტქვეშ?</h2>
@@ -239,7 +286,7 @@
                     </div>
                 </div>
 
-                <!-- M3 EXTRA 2: F80 VARIANTS -->
+                <!-- F80 VARIANTS -->
                 <div class="bmw-extra-section">
                     <span class="tag">F80 EDITIONS</span>
                     <h2 class="section-subtitle">BMW M3 F80-ის ვერსიები და განსხვავებები</h2>
@@ -282,7 +329,7 @@
                     </div>
                 </div>
 
-                <!-- M3 EXTRA 3: M1 / M2 DRIVING MODES -->
+                <!-- M1 / M2 DRIVING MODES -->
                 <div class="bmw-extra-section">
                     <span class="tag">M1 & M2 BUTTONS</span>
                     <h2 class="section-subtitle">საჭეზე არსებული M1 / M2 რეჟიმების კონფიგურაცია</h2>
@@ -360,7 +407,9 @@
     </main>
 
     <footer>
-        © 2026 BMW M-Series | Glassmorphism Edition
+        © 2026 BMW M-Series | Created by Lazare |
+        <a href="https://github.com/lazarebarbakadze32-cell/Lazares-Project-B" target="_blank" rel="noopener">GitHub</a> •
+        <a href="https://app.netlify.com" target="_blank" rel="noopener">Netlify</a>
     </footer>
 
     <script src="script.js"></script>

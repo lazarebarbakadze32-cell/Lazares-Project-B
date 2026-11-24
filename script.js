@@ -62,4 +62,36 @@ document.addEventListener('DOMContentLoaded', () => {
     if (initialHash && bgClasses[initialHash]) {
         switchPage(initialHash);
     }
+
+    // Register / Log in & Contact Us ფორმების დამუშავება
+    const forms = document.querySelectorAll('.form-card');
+    forms.forEach((form) => {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = form.querySelector('h3')?.textContent?.trim() || 'Form';
+            const clickedBtn = e.submitter?.textContent?.trim();
+
+            let msgText = `${title} — წარმატებით გაიგზავნა!`;
+            if (clickedBtn === 'Register') {
+                msgText = 'რეგისტრაცია (Register) წარმატებით შესრულდა!';
+            } else if (clickedBtn === 'Log in') {
+                msgText = 'შესვლა (Log in) წარმატებით შესრულდა!';
+            } else if (clickedBtn === 'Send Message') {
+                msgText = 'შეტყობინება (Contact Us) წარმატებით გაიგზავნა!';
+            }
+
+            let statusEl = form.querySelector('.form-status');
+            if (!statusEl) {
+                statusEl = document.createElement('p');
+                statusEl.className = 'form-status';
+                statusEl.style.marginTop = '8px';
+                statusEl.style.fontSize = '0.92rem';
+                statusEl.style.color = '#7dd3fc';
+                form.appendChild(statusEl);
+            }
+
+            statusEl.textContent = msgText;
+            form.reset();
+        });
+    });
 });
