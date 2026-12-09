@@ -4,13 +4,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const links = document.querySelectorAll('a[href^="#"]');
     const menuToggle = document.getElementById('menu-toggle');
     const navLinks = document.getElementById('nav-links');
+    const themeToggle = document.getElementById('theme-toggle');
 
     const bgClasses = {
         'home': 'bg-home',
         'm3': 'bg-m3',
         'm5f90': 'bg-m5f90',
-        'm5f10': 'bg-m5f10'
+        'm5f10': 'bg-m5f10',
+        'fastest': 'bg-fastest',
+        'priciest': 'bg-priciest',
+        'racing': 'bg-racing',
+        'aggressive': 'bg-aggressive'
     };
+
+    const savedTheme = localStorage.getItem('bmw-theme') === 'light' ? 'theme-light' : 'theme-dark';
+    let currentTheme = savedTheme;
+
+    function applyTheme(themeClass) {
+        currentTheme = themeClass;
+        localStorage.setItem('bmw-theme', themeClass === 'theme-light' ? 'light' : 'dark');
+        document.body.classList.remove('theme-dark', 'theme-light');
+        document.body.classList.add(themeClass);
+        if (themeToggle) {
+            themeToggle.textContent = themeClass === 'theme-light' ? '🌙 Dark Mode' : '☀️ Light Mode';
+        }
+    }
 
     function switchPage(pageId) {
         if (!bgClasses[pageId]) {
@@ -30,10 +48,17 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        document.body.className = bgClasses[pageId];
+        document.body.className = `${bgClasses[pageId]} ${currentTheme}`;
 
         if (navLinks) navLinks.classList.remove('open');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = currentTheme === 'theme-light' ? 'theme-dark' : 'theme-light';
+            applyTheme(nextTheme);
+        });
     }
 
     links.forEach(link => {
@@ -58,12 +83,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    applyTheme(currentTheme);
+
     const initialHash = window.location.hash.replace('#', '');
     if (initialHash && bgClasses[initialHash]) {
         switchPage(initialHash);
     }
 
-    // Register / Log in & Contact Us ფორმების დამუშავება
     const forms = document.querySelectorAll('.form-card');
     forms.forEach((form) => {
         form.addEventListener('submit', (e) => {
@@ -86,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 statusEl.className = 'form-status';
                 statusEl.style.marginTop = '8px';
                 statusEl.style.fontSize = '0.92rem';
-                statusEl.style.color = '#7dd3fc';
+                statusEl.style.color = '#00a8e8';
                 form.appendChild(statusEl);
             }
 
