@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ka">
+<html lang="ka" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,688 +8,379 @@
     <meta name="author" content="Lazare">
     <meta name="robots" content="index, follow">
     <title>BMW M-Universe | ბუნება და სიჩქარე</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Outfit', 'sans-serif'],
+                        body: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        mcyan: '#00a8e8',
+                        mblue: '#00509d',
+                        mred: '#e63946',
+                    }
+                }
+            }
+        }
+    </script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-home theme-dark">
+<body class="bg-home min-h-screen font-body bg-cover bg-center bg-fixed flex flex-col justify-between relative transition-all duration-500">
 
-    <header>
-        <nav class="navbar">
-            <a href="#home" class="logo">BMW <span class="s1">/</span><span class="s2">/</span><span class="s3">/</span>M</a>
-            <div class="menu-toggle" id="menu-toggle">☰</div>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#home" class="nav-btn active">მთავარი</a></li>
-                <li><a href="#m3" class="nav-btn">M3 F80</a></li>
-                <li><a href="#m5f90" class="nav-btn">M5 F90</a></li>
-                <li><a href="#m5f10" class="nav-btn">M5 F10</a></li>
-                <li><a href="#fastest" class="nav-btn">ყველაზე ჩქარი</a></li>
-                <li><a href="#priciest" class="nav-btn">ყველაზე ძვირი</a></li>
-                <li><a href="#racing" class="nav-btn">სად ვირბოლოთ</a></li>
-                <li><a href="#aggressive" class="nav-btn">4 აგრესიული</a></li>
+    <div class="bg-overlay"></div>
+
+    <header class="px-[4%] py-4 sticky top-0 z-50">
+        <nav class="navbar-glass max-w-[1380px] mx-auto px-5 py-3 rounded-2xl backdrop-blur-xl border shadow-xl flex justify-between items-center gap-3">
+            <a href="#home" class="font-heading text-2xl font-black tracking-wider flex items-center gap-1 whitespace-nowrap">
+                BMW <span class="text-mcyan">/</span><span class="text-mblue">/</span><span class="text-mred">/</span>M
+            </a>
+
+            <div class="flex items-center gap-2 lg:hidden">
+                <button type="button" class="theme-toggle-btn px-3 py-2 rounded-xl border text-xs font-bold">
+                    ☀️ Light Mode
+                </button>
+                <button type="button" id="menu-toggle" class="text-2xl px-2 py-1 rounded-lg" aria-label="Menu">☰</button>
+            </div>
+
+            <ul id="nav-links" class="nav-desktop flex-wrap items-center gap-1.5 list-none">
+                <li><a href="#home" class="nav-btn active px-3.5 py-2 rounded-xl text-sm font-semibold">მთავარი</a></li>
+                <li><a href="#m3" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold">M3 F80</a></li>
+                <li><a href="#m5f90" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold">M5 F90</a></li>
+                <li><a href="#m5f10" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold">M5 F10</a></li>
+                <li><a href="#fastest" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold">ყველაზე ჩქარი</a></li>
+                <li><a href="#priciest" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold">ყველაზე ძვირი</a></li>
+                <li><a href="#racing" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold">სად ვირბოლოთ</a></li>
+                <li><a href="#aggressive" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold">4 აგრესიული</a></li>
             </ul>
-            <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Dark or Light Mode">
+
+            <button type="button" class="theme-toggle-btn theme-desktop px-3.5 py-2 rounded-xl border text-xs font-bold whitespace-nowrap">
                 ☀️ Light Mode
             </button>
         </nav>
+
+        <ul id="mobile-nav-links" class="nav-mobile mt-2 max-w-[1380px] mx-auto p-4 rounded-2xl backdrop-blur-xl border flex-col gap-2 list-none shadow-2xl">
+            <li><a href="#home" class="nav-btn active block px-4 py-2.5 rounded-xl text-sm font-semibold">მთავარი</a></li>
+            <li><a href="#m3" class="nav-btn block px-4 py-2.5 rounded-xl text-sm font-semibold">M3 F80</a></li>
+            <li><a href="#m5f90" class="nav-btn block px-4 py-2.5 rounded-xl text-sm font-semibold">M5 F90</a></li>
+            <li><a href="#m5f10" class="nav-btn block px-4 py-2.5 rounded-xl text-sm font-semibold">M5 F10</a></li>
+            <li><a href="#fastest" class="nav-btn block px-4 py-2.5 rounded-xl text-sm font-semibold">ყველაზე ჩქარი</a></li>
+            <li><a href="#priciest" class="nav-btn block px-4 py-2.5 rounded-xl text-sm font-semibold">ყველაზე ძვირი</a></li>
+            <li><a href="#racing" class="nav-btn block px-4 py-2.5 rounded-xl text-sm font-semibold">სად ვირბოლოთ</a></li>
+            <li><a href="#aggressive" class="nav-btn block px-4 py-2.5 rounded-xl text-sm font-semibold">4 აგრესიული</a></li>
+        </ul>
     </header>
 
-    <main>
-        <!-- ==================== 1. HOME SECTION ==================== -->
+    <main class="max-w-[1320px] w-[92%] mx-auto my-6">
+
+        <!-- ==================== 1. HOME (9 SECTIONS) ==================== -->
         <section id="home" class="page-section active">
-            <div class="glass-box">
-                <span class="tag">NATURE & ADRENALINE</span>
-                <h1>Project For bmw <br>AND BMW LOVERS</h1>
-                <p class="subtitle">
-                    კეთილი იყოს შენი მობრძანება BMW M-Universe-ში — სივრცეში, სადაც ბუნების სიმშვიდე და ბავარიული M-ინჟინერიის ველური სისწრაფე ერთიანდება. გაეცანი ლეგენდარული M3-ისა და M5-ის თაობების ტექნიკურ მონაცემებს, ისტორიასა და ხასიათს.
-                </p>
-
-                <div class="btn-group">
-                    <a href="#m3" class="glow-btn">BMW M3 F80-ზე გადასვლა →</a>
-                    <a href="#m5f90" class="glow-btn">BMW M5 F90-ზე გადასვლა →</a>
-                    <a href="#m5f10" class="glow-btn">BMW M5 F10-ზე გადასვლა →</a>
-                    <a href="#fastest" class="glow-btn">ყველაზე ჩქარი BMW →</a>
+            <div class="box-glass rounded-[28px] p-6 sm:p-11 backdrop-blur-xl border shadow-2xl space-y-10">
+                <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
+                    <div>
+                        <span class="pill-tag">SECTION 01 • NATURE & ADRENALINE</span>
+                        <h1 class="font-heading text-3xl sm:text-5xl font-black leading-tight mb-4">Project For bmw <br>AND BMW LOVERS</h1>
+                        <p class="text-base sm:text-lg muted-text max-w-3xl leading-relaxed mb-7">
+                            BMW M-Universe — ბუნების სიმშვიდისა და ბავარიული M-ინჟინერიის ერთობლიობა.
+                        </p>
+                        <div class="flex flex-wrap gap-3.5">
+                            <a href="#m3" class="glow-btn">BMW M3 F80 →</a>
+                            <a href="#m5f90" class="glow-btn">BMW M5 F90 →</a>
+                            <a href="#m5f10" class="glow-btn">BMW M5 F10 →</a>
+                            <a href="#fastest" class="glow-btn">ყველაზე ჩქარი →</a>
+                        </div>
+                    </div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpkLrQEC2kYQ7Z9Y8SEMrQ_PC0kIrxiY3SYcwFuEl2Lg&s=10" alt="BMW M3 F80" class="w-full h-[320px] object-cover rounded-2xl border border-soft shadow-xl">
                 </div>
 
-                <!-- MAIN BMW HISTORY, CREATOR & RACING IN GEORGIA -->
-                <div class="bmw-extra-section">
-                    <span class="tag">MAIN BMW HISTORY & CREATORS</span>
-                    <h2 class="section-subtitle">Who Invented & Founded BMW — Main History</h2>
-                    <p class="section-lead">
-                        This website is created by Lazare. BMW (Bayerische Motoren Werke) traces its roots to aviation and engine pioneers Camillo Castiglioni, Franz Josef Popp, and Karl Rapp in Munich, Germany (1916–1917). Later, in 1972, BMW Motorsport GmbH was created by Jochen Neerpasch, Martin Braungart, and Paul Rosche to build iconic racing and M performance machines.
-                    </p>
-                    <div class="specs-grid">
-                        <div class="spec-card left-align">
-                            <span>FOUNDERS & PIONEERS</span>
-                            <strong>Camillo Castiglioni, Franz Josef Popp & Karl Rapp</strong>
-                            <p class="card-desc">Rapp Motorenwerke evolved into Bayerische Motoren Werke AG in 1917, with Camillo Castiglioni and Franz Josef Popp shaping the early BMW brand and Munich headquarters.</p>
-                        </div>
-                        <div class="spec-card left-align">
-                            <span>MOTORSPORT CREATORS</span>
-                            <strong>Jochen Neerpasch, Martin Braungart & Paul Rosche</strong>
-                            <p class="card-desc">In 1972, these motorsport legends built BMW Motorsport (today BMW M), turning racing engineering into legendary road cars like the M3 and M5.</p>
-                        </div>
-                        <div class="spec-card left-align">
-                            <span>WEBSITE CREATOR</span>
-                            <strong>This website is created by Lazare</strong>
-                            <p class="card-desc">Built for BMW fans who love clean engineering, iconic M chassis codes, and the connection between open roads, nature, and speed.</p>
-                        </div>
-                        <div class="spec-card left-align">
-                            <span>RACING IN GEORGIA</span>
-                            <strong>Racing with BMW in Georgia is recommended</strong>
-                            <p class="card-desc">Racing with BMW in Georgia is recommended because there are many BMW fans in Georgia, strong car culture, mountain passes, and passionate street and track communities.</p>
-                        </div>
+                <div class="pt-8 border-t border-soft grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-8 items-center">
+                    <div>
+                        <span class="pill-tag">SECTION 02 • MAIN BMW HISTORY</span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold mb-3">Who Invented & Founded BMW</h2>
+                        <p class="muted-text leading-relaxed">
+                            This website is created by Lazare. BMW traces its roots to Camillo Castiglioni, Franz Josef Popp, and Karl Rapp (1916–1917), while Motorsport was built in 1972 by Jochen Neerpasch, Martin Braungart, and Paul Rosche. Racing with BMW in Georgia is recommended because there are many BMW fans in Georgia.
+                        </p>
+                    </div>
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.knbUyBkhLw6MY8cSkC-jKgHaFF?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Classic BMW" class="w-full h-[250px] object-cover rounded-2xl border border-soft shadow-xl">
+                </div>
+
+                <div class="pt-8 border-t border-soft grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="card-glass p-5 rounded-2xl border"><span class="block text-xs font-bold accent-text mb-2">SEC 03 • FOUNDERS</span><strong class="font-heading text-lg block mb-1">Castiglioni, Popp & Rapp</strong><p class="text-sm muted-text">Munich aviation & engine roots.</p></div>
+                    <div class="card-glass p-5 rounded-2xl border"><span class="block text-xs font-bold accent-text mb-2">SEC 03 • MOTORSPORT</span><strong class="font-heading text-lg block mb-1">Neerpasch, Braungart & Rosche</strong><p class="text-sm muted-text">BMW M DNA since 1972.</p></div>
+                    <div class="card-glass p-5 rounded-2xl border"><span class="block text-xs font-bold accent-text mb-2">SEC 03 • CREATOR</span><strong class="font-heading text-lg block mb-1">Created by Lazare</strong><p class="text-sm muted-text">School & M-Universe project.</p></div>
+                    <div class="card-glass p-5 rounded-2xl border"><span class="block text-xs font-bold accent-text mb-2">SEC 03 • GEORGIA</span><strong class="font-heading text-lg block mb-1">Racing in Georgia</strong><p class="text-sm muted-text">Strong fan & drift culture.</p></div>
+                </div>
+
+                <div class="pt-8 border-t border-soft grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-8 items-center">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSih0uX8rwpTV5fT_C3zUgL1oT-H8sxI7dz6vJtItLhA&s=10" alt="BMW M5 F90" class="w-full h-[250px] object-cover rounded-2xl border border-soft shadow-xl">
+                    <div>
+                        <span class="pill-tag">SECTION 04 • M DNA</span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold mb-3">50:50 ბალანსი და ინჟინერია</h2>
+                        <p class="muted-text leading-relaxed">ზუსტი შესვლა მოსახვევში, გაძლიერებული S-სერიის ძრავები და Nürburgring-ის გამოცდები.</p>
                     </div>
                 </div>
 
-                <!-- M-DNA & PHILOSOPHY -->
-                <div class="bmw-extra-section">
-                    <span class="tag">BMW M DNA & ENGINEERING</span>
-                    <h2 class="section-subtitle">რატომ არის BMW M განსაკუთრებული?</h2>
-                    <p class="section-lead">
-                        ასო <strong>M (Motorsport)</strong> 1972 წლიდან აღნიშნავს ავტომობილებს, რომლებიც სპეციალურად სარბოლო ტრეკის ტექნოლოგიებით იქმნება, მაგრამ ყოველდღიური გზებისთვისაც სრულად გამოსადეგია.
-                    </p>
-                    <div class="specs-grid">
-                        <div class="spec-card left-align">
-                            <span>01 • ბალანსი</span>
-                            <strong>50:50 წონის განაწილება</strong>
-                            <p class="card-desc">წინა და უკანა ღერძებს შორის იდეალური ბალანსი უზრუნველყოფს მაქსიმალურ კონტროლს მოსახვევებში და პროგნოზირებად მართვას მაღალ სიჩქარეზე.</p>
-                        </div>
-                        <div class="spec-card left-align">
-                            <span>02 • ტესტირება</span>
-                            <strong>Nürburgring Nordschleife</strong>
-                            <p class="card-desc">ყველა M მოდელი გადის ათასობით კილომეტრიან გამოცდას „მწვანე ჯოჯოხეთის“ 73 მოსახვევში, სანამ სერიულ წარმოებაში ჩაეშვება.</p>
-                        </div>
-                        <div class="spec-card left-align">
-                            <span>03 • ძრავები</span>
-                            <strong>S-სერიის აგრეგატები</strong>
-                            <p class="card-desc">სტანდარტული BMW-სგან განსხვავებით, M-მოდელებს აქვთ გაძლიერებული შიდა დეტალები, გაგრილების სისტემები და სწრაფი რეაქცია გაზის პედალზე.</p>
-                        </div>
-                        <div class="spec-card left-align">
-                            <span>04 • ემოცია</span>
-                            <strong>სუფთა კავშირი მძღოლთან</strong>
-                            <p class="card-desc">საჭის სიზუსტე, შასის სიხისტე და M-გამონაბოლქვის აკუსტიკა ქმნის შეგრძნებას, რომ ავტომობილი შენი გაგრძელებაა.</p>
-                        </div>
+                <div class="pt-8 border-t border-soft">
+                    <span class="pill-tag">SECTION 05 • TIMELINE</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold mb-4">ევოლუციის ეტაპები</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="card-glass p-5 rounded-2xl border"><strong>1972</strong> — BMW Motorsport-ის დაარსება.</div>
+                        <div class="card-glass p-5 rounded-2xl border"><strong>1985–1986</strong> — პირველი M5 და M3.</div>
+                        <div class="card-glass p-5 rounded-2xl border"><strong>2011–2014</strong> — Twin-Turbo ეპოქა (F10/F80).</div>
+                        <div class="card-glass p-5 rounded-2xl border"><strong>2017+</strong> — M xDrive და F90 სტანდარტი.</div>
                     </div>
                 </div>
 
-                <!-- M HISTORY TIMELINE -->
-                <div class="bmw-extra-section">
-                    <span class="tag">HERITAGE & TIMELINE</span>
-                    <h2 class="section-subtitle">BMW M-ის ევოლუციის მთავარი ეტაპები</h2>
-                    <div class="timeline-grid">
-                        <div class="timeline-item">
-                            <div class="year-badge">1972</div>
-                            <div>
-                                <h3>BMW Motorsport GmbH-ის დაარსება</h3>
-                                <p>იოხენ ნეერპაშის ხელმძღვანელობით შეიქმნა სპორტული განყოფილება, რომელმაც პირველი ლეგენდარული 3.0 CSL და სამფეროვანი M ზოლები წარადგინა.</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="year-badge">1985–1986</div>
-                            <div>
-                                <h3>პირველი M5 (E28) და პირველი M3 (E30)</h3>
-                                <p>E28 M5 გახდა მსოფლიოში ყველაზე სწრაფი სერიული სედანი, ხოლო E30 M3-მა ტურინგის ავტორბოლებში ისტორიული რეკორდები დაამყარა.</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="year-badge">2011–2014</div>
-                            <div>
-                                <h3>ტურბო ეპოქის დასაწყისი: F10 და F80</h3>
-                                <p>BMW-მ ატმოსფერული ძრავებიდან მაღალტექნოლოგიურ Twin-Turbo აგრეგატებზე გადაინაცვლა, რამაც სიმძლავრე და ბრუნვის მომენტი ახალ დონეზე აიყვანა.</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="year-badge">2017+</div>
-                            <div>
-                                <h3>M5 F90 და M xDrive რევოლუცია</h3>
-                                <p>პირველი სრულამძრავიანი M5 სედანი, რომელმაც შეინარჩუნა უკანაწამყვანი (2WD) რეჟიმი და 3-წამიანი აჩქარება 100 კმ/სთ-მდე.</p>
-                            </div>
-                        </div>
+                <div class="pt-8 border-t border-soft grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-8 items-center">
+                    <div>
+                        <span class="pill-tag">SECTION 06 • ACOUSTICS</span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold mb-3">M-გამონაბოლქვის ხმა</h2>
+                        <p class="muted-text leading-relaxed">ოთხმაგი მილები და ცვალებადი სარქველები ქმნის მკაფიო სპორტულ აკუსტიკას.</p>
                     </div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcsYyYwzSgU8D2tN8VHtUvSY2GDn7awf7DBAD57MG6NA&s=10" alt="BMW M5 F10" class="w-full h-[240px] object-cover rounded-2xl border border-soft shadow-xl">
                 </div>
 
-                <!-- COMPARISON TABLE -->
-                <div class="bmw-extra-section">
-                    <span class="tag">QUICK COMPARISON</span>
-                    <h2 class="section-subtitle">სამივე ლეგენდის სწრაფი შედარება</h2>
-                    <div class="table-wrapper">
-                        <table class="m-table">
+                <div class="pt-8 border-t border-soft">
+                    <span class="pill-tag">SECTION 07 • COMPARISON</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold mb-4">სწრაფი შედარება</h2>
+                    <div class="overflow-x-auto rounded-2xl border border-soft">
+                        <table class="w-full text-left table-glass text-sm">
                             <thead>
-                                <tr>
-                                    <th>მოდელი</th>
-                                    <th>ძრავა</th>
-                                    <th>სიმძლავრე</th>
-                                    <th>ბრუნვის მომენტი</th>
-                                    <th>0–100 კმ/სთ</th>
-                                    <th>ამძრაობა</th>
+                                <tr class="accent-text uppercase text-xs">
+                                    <th class="p-4">მოდელი</th>
+                                    <th class="p-4">ძრავა</th>
+                                    <th class="p-4">სიმძლავრე</th>
+                                    <th class="p-4">0–100 კმ/სთ</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td><strong>BMW M3 F80</strong></td>
-                                    <td>3.0L I6 Twin-Turbo (S55)</td>
-                                    <td>431 – 460 ცხ.ძ.</td>
-                                    <td>550 – 600 ნმ</td>
-                                    <td>3.9 – 4.1 წმ</td>
-                                    <td>RWD (უკანა)</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>BMW M5 F90</strong></td>
-                                    <td>4.4L V8 Twin-Turbo (S63)</td>
-                                    <td>600 – 635 ცხ.ძ.</td>
-                                    <td>750 ნმ</td>
-                                    <td>3.0 – 3.4 წმ</td>
-                                    <td>M xDrive (4WD / 2WD)</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>BMW M5 F10</strong></td>
-                                    <td>4.4L V8 Twin-Turbo (S63)</td>
-                                    <td>560 – 600 ცხ.ძ.</td>
-                                    <td>680 – 700 ნმ</td>
-                                    <td>3.9 – 4.3 წმ</td>
-                                    <td>RWD (უკანა)</td>
-                                </tr>
+                                <tr><td class="p-4 font-bold">M3 F80</td><td class="p-4">3.0L I6</td><td class="p-4">450 ცხ.ძ.</td><td class="p-4">4.0 წმ</td></tr>
+                                <tr><td class="p-4 font-bold">M5 F90</td><td class="p-4">4.4L V8</td><td class="p-4">625–635 ცხ.ძ.</td><td class="p-4">3.0–3.3 წმ</td></tr>
+                                <tr><td class="p-4 font-bold">M5 F10</td><td class="p-4">4.4L V8</td><td class="p-4">560–600 ცხ.ძ.</td><td class="p-4">4.2 წმ</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-                <!-- ADDED FORM SECTION: REGISTER / LOG IN & CONTACT US -->
-                <div class="bmw-extra-section">
-                    <span class="tag">ACCOUNT & CONTACT</span>
-                    <h2 class="section-subtitle">Register / Log in & Contact Us</h2>
-                    <p class="section-lead">
-                        შემოუერთდი BMW M-კლუბს: გაიარე რეგისტრაცია ან შესვლა, ან გამოგვიგზავნე შეტყობინება კონტაქტის ფორმით.
-                    </p>
+                <div class="pt-8 border-t border-soft">
+                    <span class="pill-tag">SECTION 08 • HIGHLIGHTS</span>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="card-glass p-5 rounded-2xl border"><strong>8 სექციური გვერდი</strong><p class="text-sm muted-text mt-1">სრული ინფორმაცია ერთ სივრცეში.</p></div>
+                        <div class="card-glass p-5 rounded-2xl border"><strong>Dark & Light Mode</strong><p class="text-sm muted-text mt-1">შენახვით localStorage-ში.</p></div>
+                        <div class="card-glass p-5 rounded-2xl border"><strong>Responsive</strong><p class="text-sm muted-text mt-1">მობილურზე და დესკტოპზე.</p></div>
+                    </div>
+                </div>
 
-                    <div class="forms-grid">
-                        <form class="form-card">
-                            <h3>Register / Log in</h3>
-                            <label for="auth-user">Username ან Email</label>
-                            <input id="auth-user" type="text" placeholder="მაგ: lazare.bmw@example.com" required>
-
-                            <label for="auth-pass">Password</label>
-                            <input id="auth-pass" type="password" placeholder="••••••••" required>
-
-                            <div class="form-actions">
-                                <button type="submit" class="glow-btn form-btn">Log in</button>
-                                <button type="submit" class="glow-btn form-btn secondary-btn">Register</button>
+                <div class="pt-8 border-t border-soft">
+                    <span class="pill-tag">SECTION 09 • FORMS</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold mb-4">Register / Log in & Contact Us</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <form class="form-card card-glass p-6 rounded-2xl border flex flex-col gap-3">
+                            <h3 class="font-heading text-xl font-bold">Register / Log in</h3>
+                            <input type="text" placeholder="Username ან Email" required class="input-glass">
+                            <input type="password" placeholder="Password" required class="input-glass">
+                            <div class="flex gap-3 mt-1">
+                                <button type="submit" class="glow-btn !py-2.5 !px-5">Log in</button>
+                                <button type="submit" class="glow-btn secondary-btn !py-2.5 !px-5">Register</button>
                             </div>
                         </form>
-
-                        <form class="form-card">
-                            <h3>Contact Us</h3>
-                            <label for="contact-name">სახელი</label>
-                            <input id="contact-name" type="text" placeholder="შენი სახელი" required>
-
-                            <label for="contact-email">Email</label>
-                            <input id="contact-email" type="email" placeholder="name@example.com" required>
-
-                            <label for="contact-msg">შეტყობინება</label>
-                            <textarea id="contact-msg" rows="3" placeholder="დაწერე შენი კითხვა ან იდეა..." required></textarea>
-
-                            <div class="form-actions">
-                                <button type="submit" class="glow-btn form-btn">Send Message</button>
-                            </div>
+                        <form class="form-card card-glass p-6 rounded-2xl border flex flex-col gap-3">
+                            <h3 class="font-heading text-xl font-bold">Contact Us</h3>
+                            <input type="text" placeholder="სახელი" required class="input-glass">
+                            <input type="email" placeholder="Email" required class="input-glass">
+                            <textarea rows="2" placeholder="შეტყობინება" required class="input-glass"></textarea>
+                            <button type="submit" class="glow-btn !py-2.5 !px-5 self-start">Send Message</button>
                         </form>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 2. M3 F80 SECTION ==================== -->
+        <!-- ==================== 2. M3 F80 (8 SECTIONS) ==================== -->
         <section id="m3" class="page-section">
-            <div class="glass-box">
-                <div class="model-showcase">
+            <div class="box-glass rounded-[28px] p-6 sm:p-11 backdrop-blur-xl border shadow-2xl space-y-9">
+                <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
                     <div>
-                        <span class="tag">S55 3.0L TWIN-TURBO • 2014–2018</span>
-                        <h1>BMW M3 F80</h1>
-                        <p class="subtitle">
-                            აგრესიული, მსუბუქი და 100%-ით უკანაწამყვანი ლეგენდა. F80 არის პირველი M3, რომელმაც მიიღო ორტურბინიანი 6-ცილინდრიანი ძრავა, გაფართოებული უკანა ფრთები და კარბონის სახურავი. ის შექმნილია იმისთვის, რომ ყოველი მოსახვევი დაუვიწყარ დრიფტად და ადრენალინად აქციოს.
-                        </p>
-                        <div class="btn-group">
+                        <span class="pill-tag">SECTION 01 • OVERVIEW</span>
+                        <h1 class="font-heading text-3xl sm:text-5xl font-black mb-4">BMW M3 F80</h1>
+                        <p class="muted-text leading-relaxed mb-6">მსუბუქი, უკანაწამყვანი S55 ლეგენდა.</p>
+                        <div class="flex flex-wrap gap-3">
                             <a href="#home" class="glow-btn">← მთავარზე</a>
                             <a href="#m5f90" class="glow-btn">შემდეგი: M5 F90 →</a>
                         </div>
                     </div>
-                    <img src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=900&q=85" alt="BMW M3 F80">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAxBy5T-Ifo6kSl6xHL1kxzNNjIrOOMF8Y5_2DmMg4rQ&s=10" alt="BMW M3 F80" class="w-full h-[320px] object-cover rounded-2xl border border-soft shadow-xl">
                 </div>
-
-                <div class="specs-grid">
-                    <div class="spec-card"><span>ძრავა</span><strong>3.0L I6 Biturbo</strong></div>
-                    <div class="spec-card"><span>სიმძლავრე</span><strong>450 ცხ.ძ.</strong></div>
-                    <div class="spec-card"><span>0-100 კმ/სთ</span><strong>4.0 წამი</strong></div>
-                    <div class="spec-card"><span>წამყვანი</span><strong>RWD (უკანა)</strong></div>
-                </div>
-
-                <div class="bmw-extra-section">
-                    <span class="tag">S55 ENGINE & CHASSIS TECH</span>
-                    <h2 class="section-subtitle">ტექნიკური ანატომია: რა იმალება კაპოტქვეშ?</h2>
-                    <p class="section-lead">
-                        BMW M3 F80-ის მთავარი ძალა მის მსუბუქ კონსტრუქციასა და <strong>S55B30</strong> ძრავაშია, რომელიც 7,600 ბრუნამდე თავისუფლად ტრიალებს.
-                    </p>
-                    <div class="specs-grid">
-                        <div class="spec-card left-align">
-                            <span>ძრავის არქიტექტურა</span>
-                            <strong>Closed-Deck ბლოკი და 2 ტურბო</strong>
-                            <p class="card-desc">ორი მცირე ინერციის მონო-სქროლ ტურბინა (თითო 3 ცილინდრზე) მინიმუმამდე ამცირებს ტურბო-დაყოვნებას და იძლევა მომენტალურ რეაქციას.</p>
-                        </div>
-                        <div class="spec-card left-align">
-                            <span>წონის შემცირება</span>
-                            <strong>CFRP კარბონის სახურავი</strong>
-                            <p class="card-desc">ნახშირბადის ბოჭკოს სახურავი და კაპოტქვეშა კარბონის სამაგრი ამცირებს ავტომობილის წონას და დაბლა სწევს სიმძიმის ცენტრს.</p>
-                        </div>
-                        <div class="spec-card left-align">
-                            <span>ტრანსმისია</span>
-                            <strong>7-სიჩქარიანი M-DCT</strong>
-                            <p class="card-desc">ორმაგი გადაბმულობის რობოტიზებული კოლოფი Launch Control-ით და Drivelogic რეჟიმებით, ასევე ხელმისაწვდომია 6-სიჩქარიანი მექანიკა.</p>
-                        </div>
-                        <div class="spec-card left-align">
-                            <span>უკანა ხიდი</span>
-                            <strong>Active M Differential</strong>
-                            <p class="card-desc">ელექტრონულად მართვადი ბლოკირება 0-დან 100%-მდე მილიწამებში ანაწილებს ძალას უკანა თვლებს შორის იდეალური დრიფტისთვის.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bmw-extra-section">
-                    <span class="tag">F80 EDITIONS</span>
-                    <h2 class="section-subtitle">BMW M3 F80-ის ვერსიები და განსხვავებები</h2>
-                    <div class="variants-grid">
-                        <div class="variant-card">
-                            <div class="variant-header">
-                                <h3>M3 Standard (Base)</h3>
-                                <span class="hp-pill">431 ცხ.ძ.</span>
-                            </div>
-                            <p>საბაზისო F80 ვერსია 550 ნმ ბრუნვის მომენტით. გამოირჩევა მკვეთრი, ოდნავ უფრო „ველური“ უკანა ღერძის ქცევით და კლასიკური M-სტილის სავარძლებით.</p>
-                            <ul>
-                                <li>0–100 კმ/სთ: 4.1 წამი (DCT)</li>
-                                <li>მაქს. სიჩქარე: 250 კმ/სთ (280 M Driver's Package-ით)</li>
-                            </ul>
-                        </div>
-
-                        <div class="variant-card highlight-card">
-                            <div class="variant-header">
-                                <h3>M3 Competition</h3>
-                                <span class="hp-pill">450 ცხ.ძ.</span>
-                            </div>
-                            <p>ყველაზე პოპულარული პაკეტი გაუმჯობესებული დაკიდებით, ახალი ზამბარებით, 20-დუიმიანი 666M დისკებით, შავი ქრომის დეტალებითა და უფრო ხმამაღალი გამონაბოლქვით.</p>
-                            <ul>
-                                <li>0–100 კმ/სთ: 4.0 წამი</li>
-                                <li>გადაკალიბრებული Active M დიფერენციალი</li>
-                            </ul>
-                        </div>
-
-                        <div class="variant-card">
-                            <div class="variant-header">
-                                <h3>M3 CS (Club Sport)</h3>
-                                <span class="hp-pill">460 ცხ.ძ.</span>
-                            </div>
-                            <p>ლიმიტირებული ტრეკ-ორიენტირებული ვერსია (სულ 1,200 ეგზემპლარი). აქვს კარბონის კაპოტი, სპლიტერი, სპოილერი, 600 ნმ მომენტი და Alcantara-ს სალონი.</p>
-                            <ul>
-                                <li>0–100 კმ/სთ: 3.9 წამი</li>
-                                <li>~50 კგ-ით მსუბუქი სტანდარტულ მოდელზე</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bmw-extra-section">
-                    <span class="tag">M1 & M2 BUTTONS</span>
-                    <h2 class="section-subtitle">საჭეზე არსებული M1 / M2 რეჟიმების კონფიგურაცია</h2>
-                    <div class="modes-grid">
-                        <div class="mode-box">
-                            <strong>Efficient / Comfort</strong>
-                            <p>ყოველდღიური მშვიდი გადაადგილებისთვის ქალაქში — რბილი საჭე, კომფორტული ამორტიზატორები და დაბალი ბრუნვები.</p>
-                        </div>
-                        <div class="mode-box">
-                            <strong>Sport / MDM (M Dynamic Mode)</strong>
-                            <p>სწრაფი ქუჩის და სერპანტინის რეჟიმი — სტაბილიზაციის სისტემა უშვებს უკანა თვლების კონტროლირებად სრიალს.</p>
-                        </div>
-                        <div class="mode-box">
-                            <strong>Sport Plus / DSC Off</strong>
-                            <p>მაქსიმალური სიმძლავრე, მყისიერი გაზის რეაქცია, ხისტი დაკიდება და სრული თავისუფლება დრიფტისა და ტრეკისთვის.</p>
-                        </div>
-                    </div>
-                </div>
+                <div class="pt-7 border-t border-soft grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-6 items-center"><div><span class="pill-tag">SECTION 02 • ENGINE</span><h2 class="font-heading text-2xl font-bold mb-2">S55B30 Twin-Turbo</h2><p class="muted-text">3.0L 6-ცილინდრიანი ძრავა 7,600 ბრუნამდე.</p></div><img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=85" alt="BMW Engine" class="w-full h-[210px] object-cover rounded-2xl border border-soft"></div>
+                <div class="pt-7 border-t border-soft grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-6 items-center"><img src="https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?auto=format&fit=crop&w=900&q=85" alt="BMW Carbon" class="w-full h-[210px] object-cover rounded-2xl border border-soft"><div><span class="pill-tag">SECTION 03 • CHASSIS</span><h2 class="font-heading text-2xl font-bold mb-2">CFRP სახურავი და Active M</h2><p class="muted-text">დაბალი სიმძიმის ცენტრი და ელექტრონული ბლოკირება.</p></div></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 04 • EDITIONS</span><h2 class="font-heading text-2xl font-bold mb-2">Standard, Competition, CS</h2><p class="muted-text">431-დან 460 ცხენის ძალამდე ვერსიები.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 05 • DRIFT</span><h2 class="font-heading text-2xl font-bold mb-2">M1 / M2 კონფიგურაცია</h2><p class="muted-text">სწრაფი გადართვა ქუჩისა და ტრეკის რეჟიმებს შორის.</p></div>
+                <div class="pt-7 border-t border-soft grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-6 items-center"><div><span class="pill-tag">SECTION 06 • GEARBOX</span><h2 class="font-heading text-2xl font-bold mb-2">7-DCT და Manual</h2><p class="muted-text">სწრაფი გადართვები და ენთუზიასტების არჩევანი.</p></div><img src="https://images.unsplash.com/photo-1556189250-72ba954cfc2b?auto=format&fit=crop&w=900&q=85" alt="BMW Coupe/Sedan" class="w-full h-[210px] object-cover rounded-2xl border border-soft"></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 07 • TRACK</span><h2 class="font-heading text-2xl font-bold mb-2">ტრეკის დინამიკა</h2><p class="muted-text">მკვეთრი შესვლა და სტაბილური გამოსვლა მოსახვევიდან.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 08 • LEGACY</span><h2 class="font-heading text-2xl font-bold mb-2">F80-ის ადგილი ისტორიაში</h2><p class="muted-text">პირველი ტურბო M3 სედანი.</p></div>
             </div>
         </section>
 
-        <!-- ==================== 3. M5 F90 SECTION ==================== -->
+        <!-- ==================== 3. M5 F90 (8 SECTIONS) ==================== -->
         <section id="m5f90" class="page-section">
-            <div class="glass-box">
-                <div class="model-showcase">
+            <div class="box-glass rounded-[28px] p-6 sm:p-11 backdrop-blur-xl border shadow-2xl space-y-9">
+                <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
                     <div>
-                        <span class="tag">S63 4.4L V8 BI-TURBO</span>
-                        <h1>BMW M5 F90</h1>
-                        <p class="subtitle">
-                            სუპერქარის სისწრაფე ოთხკარიან სედანში. M xDrive სისტემით შეგიძლია 3 წამში აჩქარდე, ან ერთი ღილაკით გამორთო წინა ღერძი და გადახვიდე სუფთა RWD-ზე.
-                        </p>
-                        <div class="btn-group">
+                        <span class="pill-tag">SECTION 01 • OVERVIEW</span>
+                        <h1 class="font-heading text-3xl sm:text-5xl font-black mb-4">BMW M5 F90</h1>
+                        <p class="muted-text leading-relaxed mb-6">სუპერქარის აჩქარება ოთხკარიან სედანში.</p>
+                        <div class="flex flex-wrap gap-3">
                             <a href="#m3" class="glow-btn">← წინა: M3 F80</a>
                             <a href="#m5f10" class="glow-btn">შემდეგი: M5 F10 →</a>
                         </div>
                     </div>
-                    <img src="https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?auto=format&fit=crop&w=900&q=85" alt="BMW M5 F90">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQeNBPfo_OT5g7WNyj9SaD5bDEnhKDE1xT87CIQS6v4A&s=10" alt="BMW M5 F90" class="w-full h-[320px] object-cover rounded-2xl border border-soft shadow-xl">
                 </div>
-
-                <div class="specs-grid">
-                    <div class="spec-card"><span>ძრავა</span><strong>4.4L V8 Twin-Turbo</strong></div>
-                    <div class="spec-card"><span>სიმძლავრე</span><strong>625 - 635 ცხ.ძ.</strong></div>
-                    <div class="spec-card"><span>0-100 კმ/სთ</span><strong>3.0 - 3.3 წამი</strong></div>
-                    <div class="spec-card"><span>სისტემა</span><strong>M xDrive (4WD/2WD)</strong></div>
-                </div>
+                <div class="pt-7 border-t border-soft grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-6 items-center"><div><span class="pill-tag">SECTION 02 • XDRIVE</span><h2 class="font-heading text-2xl font-bold mb-2">4WD / 2WD რეჟიმები</h2><p class="muted-text">სრული ამძრაობა სტარტზე და RWD დრიფტისთვის.</p></div><img src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=900&q=85" alt="BMW M" class="w-full h-[210px] object-cover rounded-2xl border border-soft"></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 03 • V8</span><h2 class="font-heading text-2xl font-bold mb-2">S63 4.4L Twin-Turbo</h2><p class="muted-text">750 ნმ ბრუნვის მომენტი.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 04 • BRAKES</span><h2 class="font-heading text-2xl font-bold mb-2">M Carbon Ceramic</h2><p class="muted-text">სტაბილური შენელება მაღალ სიჩქარეზე.</p></div>
+                <div class="pt-7 border-t border-soft grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-6 items-center"><img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=85" alt="BMW Sedan" class="w-full h-[210px] object-cover rounded-2xl border border-soft"><div><span class="pill-tag">SECTION 05 • CS</span><h2 class="font-heading text-2xl font-bold mb-2">M5 CS ეტალონი</h2><p class="muted-text">635 ცხ.ძ. და შემცირებული წონა.</p></div></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 06 • LAUNCH</span><h2 class="font-heading text-2xl font-bold mb-2">Launch Control</h2><p class="muted-text">~3 წამი 100 კმ/სთ-მდე.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 07 • COMFORT</span><h2 class="font-heading text-2xl font-bold mb-2">ყოველდღიური კომფორტი</h2><p class="muted-text">რბილი სვლა შორ დისტანციებზე.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 08 • INTERIOR</span><h2 class="font-heading text-2xl font-bold mb-2">M კოკპიტი</h2><p class="muted-text">სპორტული სავარძლები და Head-Up.</p></div>
             </div>
         </section>
 
-        <!-- ==================== 4. M5 F10 SECTION ==================== -->
+        <!-- ==================== 4. M5 F10 (8 SECTIONS) ==================== -->
         <section id="m5f10" class="page-section">
-            <div class="glass-box">
-                <div class="model-showcase">
+            <div class="box-glass rounded-[28px] p-6 sm:p-11 backdrop-blur-xl border shadow-2xl space-y-9">
+                <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
                     <div>
-                        <span class="tag">CLASSIC V8 MONSTER</span>
-                        <h1>BMW M5 F10</h1>
-                        <p class="subtitle">
-                            ელეგანტური იერი და ველური ხასიათი. F10 იყო პირველი ტურბინირებული V8 M5, რომელიც მთელ თავის 560+ ცხენის ძალას მხოლოდ უკანა თვლებზე გზავნის.
-                        </p>
-                        <div class="btn-group">
+                        <span class="pill-tag">SECTION 01 • OVERVIEW</span>
+                        <h1 class="font-heading text-3xl sm:text-5xl font-black mb-4">BMW M5 F10</h1>
+                        <p class="muted-text leading-relaxed mb-6">კლასიკური V8 RWD სედანი.</p>
+                        <div class="flex flex-wrap gap-3">
                             <a href="#m5f90" class="glow-btn">← წინა: M5 F90</a>
                             <a href="#fastest" class="glow-btn">შემდეგი: ყველაზე ჩქარი →</a>
                         </div>
                     </div>
-                    <img src="https://images.unsplash.com/photo-1556189250-72ba954cfc2b?auto=format&fit=crop&w=900&q=85" alt="BMW M5 F10">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQocGQhZWUBqI1klN0aD0WbCecE0HjNpHmZv8tNKQSk5g&s=10" alt="BMW M5 F10" class="w-full h-[320px] object-cover rounded-2xl border border-soft shadow-xl">
                 </div>
-
-                <div class="specs-grid">
-                    <div class="spec-card"><span>ძრავა</span><strong>4.4L V8 Biturbo</strong></div>
-                    <div class="spec-card"><span>სიმძლავრე</span><strong>560 - 600 ცხ.ძ.</strong></div>
-                    <div class="spec-card"><span>0-100 კმ/სთ</span><strong>4.2 წამი</strong></div>
-                    <div class="spec-card"><span>წამყვანი</span><strong>RWD (უკანა)</strong></div>
-                </div>
+                <div class="pt-7 border-t border-soft grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-6 items-center"><div><span class="pill-tag">SECTION 02 • HERITAGE</span><h2 class="font-heading text-2xl font-bold mb-2">პირველი ტურბო M5</h2><p class="muted-text">გადასვლა V10-დან Twin-Turbo V8-ზე.</p></div><img src="https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?auto=format&fit=crop&w=900&q=85" alt="BMW M5" class="w-full h-[210px] object-cover rounded-2xl border border-soft"></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 03 • RWD</span><h2 class="font-heading text-2xl font-bold mb-2">სუფთა უკანა ამძრაობა</h2><p class="muted-text">მთელი სიმძლავრე უკანა ღერძზე.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 04 • DESIGN</span><h2 class="font-heading text-2xl font-bold mb-2">ელეგანტური სილუეტი</h2><p class="muted-text">მშვიდი ვიზუალი და ძლიერი ხასიათი.</p></div>
+                <div class="pt-7 border-t border-soft grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-6 items-center"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTqA6tafSHS5-djADAhAgtDS-RNt0ONEV1zW854Olz8w&s=10" alt="BMW M3" class="w-full h-[210px] object-cover rounded-2xl border border-soft"><div><span class="pill-tag">SECTION 05 • TUNING</span><h2 class="font-heading text-2xl font-bold mb-2">პოტენციალი</h2><p class="muted-text">დიდი ინჟინერული რესურსი.</p></div></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 06 • COMPETITION</span><h2 class="font-heading text-2xl font-bold mb-2">Competition Package</h2><p class="muted-text">600 ცხ.ძ. და დამატებითი სიხისტე.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 07 • SOUND</span><h2 class="font-heading text-2xl font-bold mb-2">V8 ბგერა</h2><p class="muted-text">დაბალი, სქელი ტონალობა.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 08 • VALUE</span><h2 class="font-heading text-2xl font-bold mb-2">ფასი და ემოცია</h2><p class="muted-text">კლასიკური M-სედანის ხიბლი.</p></div>
             </div>
         </section>
 
-        <!-- ==================== 5. FASTEST BMW SECTION ==================== -->
+        <!-- ==================== 5. FASTEST BMW (8 SECTIONS) ==================== -->
         <section id="fastest" class="page-section">
-            <div class="glass-box">
-                <div class="model-showcase">
+            <div class="box-glass rounded-[28px] p-6 sm:p-11 backdrop-blur-xl border shadow-2xl space-y-9">
+                <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
                     <div>
-                        <span class="tag">TOP SPEED & LAUNCH MONSTER</span>
-                        <h1>ყველაზე ჩქარი BMW</h1>
-                        <p class="subtitle">
-                            თანამედროვე სერიულ M მოდელებს შორის აჩქარებისა და დინამიკის ეტალონად ითვლება <strong>BMW M5 CS (F90)</strong> და <strong>M8 Competition</strong> — 635 ცხენის ძალით, M xDrive-ით და შემცირებული წონით, რომელიც სუპერქარების დონეზე ჩქარდება.
-                        </p>
-                        <div class="btn-group">
-                            <a href="#home" class="glow-btn">← მთავარზე</a>
-                            <a href="#priciest" class="glow-btn">შემდეგი: ყველაზე ძვირი →</a>
-                        </div>
+                        <span class="pill-tag">SECTION 01 • TOP SPEED</span>
+                        <h1 class="font-heading text-3xl sm:text-5xl font-black mb-4">ყველაზე ჩქარი BMW</h1>
+                        <p class="muted-text leading-relaxed mb-6">M5 CS და M8 Competition — სისწრაფის ეტალონი.</p>
+                        <a href="#priciest" class="glow-btn">შემდეგი: ყველაზე ძვირი →</a>
                     </div>
-                    <img src="https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?auto=format&fit=crop&w=900&q=85" alt="Fastest BMW M5 CS">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_9nPlDZBqYp9ejb7gCUY0YXdChWsrJ3e0Nbo5GHuOEw&s=10" alt="Fastest BMW" class="w-full h-[320px] object-cover rounded-2xl border border-soft shadow-xl">
                 </div>
-
-                <div class="specs-grid">
-                    <div class="spec-card"><span>0–100 კმ/სთ</span><strong>~3.0 წამი</strong></div>
-                    <div class="spec-card"><span>სიმძლავრე</span><strong>635 ცხ.ძ.</strong></div>
-                    <div class="spec-card"><span>მაქს. სიჩქარე</span><strong>305 კმ/სთ (M Driver's)</strong></div>
-                    <div class="spec-card"><span>წამყვანი</span><strong>M xDrive + 2WD</strong></div>
-                </div>
-
-                <!-- Section 1: Acceleration & Launch -->
-                <div class="bmw-extra-section">
-                    <span class="tag">SECTION 01 • ACCELERATION</span>
-                    <h2 class="section-subtitle">0–100 და 0–200 კმ/სთ დინამიკა</h2>
-                    <p class="section-lead">
-                        სრულამძრავიანი სისტემა და 8-სიჩქარიანი M Steptronic კოლოფი უზრუნველყოფს, რომ სიმძლავრე ასფალტზე დანაკარგის გარეშე გადაიცეს.
-                    </p>
-                    <div class="specs-grid">
-                        <div class="spec-card left-align">
-                            <span>LAUNCH CONTROL</span>
-                            <strong>მყისიერი სტარტი</strong>
-                            <p class="card-desc">ოპტიმალური ბრუნვისა და წნევის კონტროლით ავტომობილი ადგილიდან 100 კმ/სთ-მდე დაახლოებით 3 წამში ადის.</p>
-                        </div>
-                        <div class="spec-card left-align">
-                            <span>0–200 კმ/სთ</span>
-                            <strong>სუპერქარის ტემპი</strong>
-                            <p class="card-desc">მაღალ სიჩქარეებზეც 4.4-ლიტრიანი Twin-Turbo V8 ძრავა ინარჩუნებს მძლავრ ბიძგს და 750 ნმ ბრუნვის მომენტს.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Section 2: Top Speed & Aerodynamics -->
-                <div class="bmw-extra-section">
-                    <span class="tag">SECTION 02 • TOP SPEED & AERO</span>
-                    <h2 class="section-subtitle">მაქსიმალური სიჩქარე და აეროდინამიკა</h2>
-                    <div class="variants-grid">
-                        <div class="variant-card">
-                            <div class="variant-header">
-                                <h3>M Driver's Package</h3>
-                                <span class="hp-pill">305 კმ/სთ</span>
-                            </div>
-                            <p>სტანდარტული 250 კმ/სთ შეზღუდვის მოხსნის შემდეგ ავტომობილი აღწევს 305 კმ/სთ-ს და მოყვება მართვის ტრეინინგის პროგრამაც.</p>
-                        </div>
-                        <div class="variant-card highlight-card">
-                            <div class="variant-header">
-                                <h3>კარბონის ელემენტები</h3>
-                                <span class="hp-pill">Lightweight</span>
-                            </div>
-                            <p>კარბონის კაპოტი, წინა სპლიტერი, დიფუზორი და უკანა სპოილერი ამცირებს წონას და ზრდის სტაბილურობას მაღალ სიჩქარეზე.</p>
-                        </div>
-                    </div>
-                </div>
+                <div class="pt-7 border-t border-soft grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-6 items-center"><div><span class="pill-tag">SECTION 02 • 0–100</span><h2 class="font-heading text-2xl font-bold mb-2">~3.0 წამი</h2><p class="muted-text">Launch Control მაქსიმალური მოჭიდებით.</p></div><img src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=900&q=85" alt="BMW M Speed" class="w-full h-[210px] object-cover rounded-2xl border border-soft"></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 03 • 305 KM/H</span><h2 class="font-heading text-2xl font-bold mb-2">M Driver's Package</h2><p class="muted-text">სიჩქარის ლიმიტის გაზრდა.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 04 • AERO</span><h2 class="font-heading text-2xl font-bold mb-2">კარბონის აეროდინამიკა</h2><p class="muted-text">სტაბილურობა ავტობანზე.</p></div>
+                <div class="pt-7 border-t border-soft grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-6 items-center"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWfpgU00NuMVMs5lVDG4yDLSnAnLsVsb7Hes4AbtYETA&s=10" alt="BMW Autobahn" class="w-full h-[210px] object-cover rounded-2xl border border-soft"><div><span class="pill-tag">SECTION 05 • GEARBOX</span><h2 class="font-heading text-2xl font-bold mb-2">8-სიჩქარიანი M Steptronic</h2><p class="muted-text">სწრაფი გადართვები.</p></div></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 06 • COOLING</span><h2 class="font-heading text-2xl font-bold mb-2">გაგრილების სისტემა</h2><p class="muted-text">სტაბილური სიმძლავრე განმეორებით გაქცევებზე.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 07 • TRACTION</span><h2 class="font-heading text-2xl font-bold mb-2">M xDrive</h2><p class="muted-text">სრული ამძრაობის სიზუსტე.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 08 • BENCHMARK</span><h2 class="font-heading text-2xl font-bold mb-2">სუპერქარების დონე</h2><p class="muted-text">კონკურენცია ბევრად ძვირ მოდელებთან.</p></div>
             </div>
         </section>
 
-        <!-- ==================== 6. PRICIEST BMW SECTION ==================== -->
+        <!-- ==================== 6. PRICIEST BMW (8 SECTIONS) ==================== -->
         <section id="priciest" class="page-section">
-            <div class="glass-box">
-                <div class="model-showcase">
+            <div class="box-glass rounded-[28px] p-6 sm:p-11 backdrop-blur-xl border shadow-2xl space-y-9">
+                <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
                     <div>
-                        <span class="tag">RARE & COLLECTOR ICON</span>
-                        <h1>ყველაზე ძვირად ღირებული BMW</h1>
-                        <p class="subtitle">
-                            BMW-ს ისტორიაში ყველაზე ძვირად ღირებული ეგზემპლარები არის იშვიათი კლასიკური და ლიმიტირებული მოდელები — მაგალითად <strong>BMW 507</strong>, <strong>BMW M1</strong> და სპეციალური ქარხნული/კონცეპტუალური პროექტები, რომელთა ფასი აუქციონებზე ასობით ათასიდან მილიონობით დოლარამდე ადის.
-                        </p>
-                        <div class="btn-group">
-                            <a href="#fastest" class="glow-btn">← წინა: ყველაზე ჩქარი</a>
-                            <a href="#racing" class="glow-btn">შემდეგი: სად ვირბოლოთ →</a>
-                        </div>
+                        <span class="pill-tag">SECTION 01 • COLLECTOR</span>
+                        <h1 class="font-heading text-3xl sm:text-5xl font-black mb-4">ყველაზე ძვირად ღირებული BMW</h1>
+                        <p class="muted-text leading-relaxed mb-6">BMW 507 და BMW M1 — იშვიათი ისტორიული ეგზემპლარები.</p>
+                        <a href="#racing" class="glow-btn">შემდეგი: სად ვირბოლოთ →</a>
                     </div>
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSy9a5s859t5Dfi9RbikPK2OMjquqf7S81yDqhMudQlOw&s=10" alt="Rare BMW Collector Car">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC5JuuEcS6hwIGMEdKhGnbyemcn_NQndQMNVbQ2yZlQA&s=10" alt="Priciest BMW" class="w-full h-[320px] object-cover rounded-2xl border border-soft shadow-xl">
                 </div>
-
-                <div class="specs-grid">
-                    <div class="spec-card"><span>სტატუსი</span><strong>Collector & Rare</strong></div>
-                    <div class="spec-card"><span>ტირაჟი</span><strong>ლიმიტირებული</strong></div>
-                    <div class="spec-card"><span>ისტორია</span><strong>კლასიკა & M</strong></div>
-                    <div class="spec-card"><span>ღირებულება</span><strong>პრემიუმ აუქციონი</strong></div>
-                </div>
-
-                <!-- Section 1: What Makes a BMW Expensive -->
-                <div class="bmw-extra-section">
-                    <span class="tag">SECTION 01 • VALUE FACTORS</span>
-                    <h2 class="section-subtitle">რატომ ღირს იშვიათი BMW ასე ძვირი?</h2>
-                    <div class="specs-grid">
-                        <div class="spec-card left-align">
-                            <span>სიმცირე</span>
-                            <strong>მცირე რაოდენობა</strong>
-                            <p class="card-desc">რაც უფრო ცოტა ავტომობილი გამოვიდა ქარხნიდან ან შემორჩა დღემდე, მით უფრო იზრდება კოლექციონერების ინტერესი.</p>
-                        </div>
-                        <div class="spec-card left-align">
-                            <span>ორიგინალობა</span>
-                            <strong>Matching Numbers & ისტორია</strong>
-                            <p class="card-desc">ორიგინალური ძრავა, სარბოლო წარსული ან ცნობილი პირველი მფლობელი მნიშვნელოვნად ზრდის საბაზრო ფასს.</p>
-                        </div>
-                        <div class="spec-card left-align">
-                            <span>დიზაინი და ინჟინერია</span>
-                            <strong>საკულტო ხაზები</strong>
-                            <p class="card-desc">507-ის ელეგანტური როდსტერი და M1-ის შუაძრავიანი სპორტული სილუეტი დღემდე ბრენდის ოქროს ფონდად ითვლება.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Section 2: Iconic High-Value Models -->
-                <div class="bmw-extra-section">
-                    <span class="tag">SECTION 02 • ICONIC MODELS</span>
-                    <h2 class="section-subtitle">საკულტო მოდელები, რომლებიც ფასს ინარჩუნებენ</h2>
-                    <div class="timeline-grid">
-                        <div class="timeline-item">
-                            <div class="year-badge">BMW 507</div>
-                            <div>
-                                <h3>1950-იანების ლეგენდარული როდსტერი</h3>
-                                <p>სულ 250-ზე ოდნავ მეტი ეგზემპლარი შეიქმნა; დღეს ერთ-ერთი ყველაზე ძვირად ღირებული კლასიკური BMW-ა.</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="year-badge">BMW M1</div>
-                            <div>
-                                <h3>BMW Motorsport-ის პირველი სუპერქარი (E26)</h3>
-                                <p>შუაძრავიანი სპორტული ლეგენდა, რომელიც სარბოლო ჰომოლოგაციისთვის შეიქმნა და დღეს კოლექციონერებში დიდი ფასით სარგებლობს.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <div class="pt-7 border-t border-soft grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-6 items-center"><div><span class="pill-tag">SECTION 02 • 507</span><h2 class="font-heading text-2xl font-bold mb-2">1950-იანების როდსტერი</h2><p class="muted-text">ძალიან მცირე ტირაჟი.</p></div><img src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=900&q=85" alt="BMW Heritage" class="w-full h-[210px] object-cover rounded-2xl border border-soft"></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 03 • M1</span><h2 class="font-heading text-2xl font-bold mb-2">შუაძრავიანი E26</h2><p class="muted-text">Motorsport-ის საკულტო მოდელი.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 04 • AUCTIONS</span><h2 class="font-heading text-2xl font-bold mb-2">აუქციონის ფაქტორები</h2><p class="muted-text">ორიგინალობა და წარსული.</p></div>
+                <div class="pt-7 border-t border-soft grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-6 items-center"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQl1Ggcq583dMd_RVC8QUtVUw-L2uzNz_IxQD29pvq_3w&s=10" alt="BMW Collector" class="w-full h-[210px] object-cover rounded-2xl border border-soft"><div><span class="pill-tag">SECTION 05 • LEGACY</span><h2 class="font-heading text-2xl font-bold mb-2">კოლექციური ღირებულება</h2><p class="muted-text">გრძელვადიანი ისტორიული ფასი.</p></div></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 06 • PROVENANCE</span><h2 class="font-heading text-2xl font-bold mb-2">დოკუმენტაცია</h2><p class="muted-text">სერვისისა და მფლობელების ისტორია.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 07 • COACHBUILD</span><h2 class="font-heading text-2xl font-bold mb-2">ხელით აწყობა</h2><p class="muted-text">ინდივიდუალური დეტალები.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 08 • MUSEUM</span><h2 class="font-heading text-2xl font-bold mb-2">მუზეუმის დონე</h2><p class="muted-text">მიუნხენის მემკვიდრეობა.</p></div>
             </div>
         </section>
 
-        <!-- ==================== 7. WHERE & WHY TO RACE BMW ==================== -->
+        <!-- ==================== 7. RACING (8 SECTIONS) ==================== -->
         <section id="racing" class="page-section">
-            <div class="glass-box">
-                <div class="model-showcase">
+            <div class="box-glass rounded-[28px] p-6 sm:p-11 backdrop-blur-xl border shadow-2xl space-y-9">
+                <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
                     <div>
-                        <span class="tag">TRACKS, ROADS & CULTURE</span>
-                        <h1>სად და რატომ ვირბოლოთ BMW-თი</h1>
-                        <p class="subtitle">
-                            BMW-თი რბოლა საუკეთესოა <strong>დახურულ ტრეკებსა და ავტოდრომებზე</strong> (მაგალითად, საქართველოში დრიფტისა და ტრეკის ლოკაციებზე — როგორც ლილოს მიმდებარე არენაზე), ასევე გამოცდილი მძღოლებისთვის სწორად შერჩეულ სერპანტინებზე — უსაფრთხოების წესების სრული დაცვით.
-                        </p>
-                        <div class="btn-group">
-                            <a href="#priciest" class="glow-btn">← წინა: ყველაზე ძვირი</a>
-                            <a href="#aggressive" class="glow-btn">შემდეგი: 4 აგრესიული →</a>
-                        </div>
+                        <span class="pill-tag">SECTION 01 • TRACKS</span>
+                        <h1 class="font-heading text-3xl sm:text-5xl font-black mb-4">სად და რატომ ვირბოლოთ BMW-თი</h1>
+                        <p class="muted-text leading-relaxed mb-6">დახურული ტრეკები და საქართველოს BMW კულტურა.</p>
+                        <a href="#aggressive" class="glow-btn">შემდეგი: 4 აგრესიული →</a>
                     </div>
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT98FgQzk3Y1QT-lLoQtO4SZa3o7Lv64I2nc8bIKj9pnQ&s=10" alt="BMW Racing Roads and Tracks">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9m6U4DhFeoteu5qq9D2D9InVd6xKQ93_1LB3juKjvzA&s=10" alt="BMW Track" class="w-full h-[320px] object-cover rounded-2xl border border-soft shadow-xl">
                 </div>
-
-                <!-- Section 1: Where to Race -->
-                <div class="bmw-extra-section">
-                    <span class="tag">SECTION 01 • WHERE TO RACE</span>
-                    <h2 class="section-subtitle">საუკეთესო ადგილები რბოლისა და დრიფტისთვის</h2>
-                    <div class="specs-grid">
-                        <div class="spec-card left-align">
-                            <span>ტრეკი და ავტოდრომი</span>
-                            <strong>სარბოლო ტრეკები და დრიფტ-არენები</strong>
-                            <p class="card-desc">საქართველოში ავტოსპორტისა და დრიფტის ღონისძიებებისთვის გამოიყენება სპეციალური მოედნები და ტრეკები (მათ შორის ლილოს არენა), სადაც სივრცე კონტროლირებადია.</p>
-                        </div>
-                        <div class="spec-card left-align">
-                            <span>სამთო და სერპანტინის გზები</span>
-                            <strong>გომბორი და მთის მარშრუტები</strong>
-                            <p class="card-desc">მოსახვევებით სავსე სამთო გზები (როგორიცაა გომბორის უღელტეხილის მიმართულება) ლამაზი ხედებითა და მოსახვევებით გამოირჩევა — თუმცა აქ აუცილებელია სიფრთხილე და მოძრაობის წესების დაცვა.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Section 2: Why Race with BMW -->
-                <div class="bmw-extra-section">
-                    <span class="tag">SECTION 02 • WHY BMW</span>
-                    <h2 class="section-subtitle">რატომ მაინცდამაინც BMW?</h2>
-                    <div class="variants-grid">
-                        <div class="variant-card">
-                            <div class="variant-header">
-                                <h3>დიდი ფან-ბაზა საქართველოში</h3>
-                                <span class="hp-pill">Community</span>
-                            </div>
-                            <p>საქართველოში BMW-ს უამრავი მოყვარული და დრიფტერების ძლიერი საზოგადოებაა — იოლია გამოცდილების გაზიარება, ნაწილების პოვნა და ივენთებზე შეკრება.</p>
-                        </div>
-                        <div class="variant-card highlight-card">
-                            <div class="variant-header">
-                                <h3>უკანაწამყვანი ბალანსი</h3>
-                                <span class="hp-pill">RWD / xDrive</span>
-                            </div>
-                            <p>კარგად დაბალანსებული შასი და დიფერენციალი საშუალებას გაძლევს მოსახვევში მანქანის კუთხე მარტივად და პროგნოზირებად აკონტროლო.</p>
-                        </div>
-                    </div>
-                </div>
+                <div class="pt-7 border-t border-soft grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-6 items-center"><div><span class="pill-tag">SECTION 02 • ARENAS</span><h2 class="font-heading text-2xl font-bold mb-2">დრიფტ-არენები</h2><p class="muted-text">უსაფრთხო კონტროლირებადი სივრცე.</p></div><img src="https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?auto=format&fit=crop&w=900&q=85" alt="BMW Drift" class="w-full h-[210px] object-cover rounded-2xl border border-soft"></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 03 • COMMUNITY</span><h2 class="font-heading text-2xl font-bold mb-2">საქართველოს ფან-ბაზა</h2><p class="muted-text">ბევრი მოყვარული და ივენთი.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 04 • BALANCE</span><h2 class="font-heading text-2xl font-bold mb-2">მართვადობა</h2><p class="muted-text">პროგნოზირებადი შასი.</p></div>
+                <div class="pt-7 border-t border-soft grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-6 items-center"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRO7PI49BjYmynLDyKpoadykWIo2nPjxvrlJduL0e_4qg&s=10" alt="BMW Race" class="w-full h-[210px] object-cover rounded-2xl border border-soft"><div><span class="pill-tag">SECTION 05 • SAFETY</span><h2 class="font-heading text-2xl font-bold mb-2">წესების დაცვა</h2><p class="muted-text">პირველ რიგში უსაფრთხოება.</p></div></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 06 • TIRES</span><h2 class="font-heading text-2xl font-bold mb-2">სწორი საბურავები</h2><p class="muted-text">მოჭიდებისა და ტემპერატურის კონტროლი.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 07 • DIFF</span><h2 class="font-heading text-2xl font-bold mb-2">ბლოკირებული ხიდი</h2><p class="muted-text">კუთხის მარტივი შენარჩუნება.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 08 • EVENTS</span><h2 class="font-heading text-2xl font-bold mb-2">შეკრებები</h2><p class="muted-text">გამოცდილების გაზიარება.</p></div>
             </div>
         </section>
 
-        <!-- ==================== 8. 4 MOST AGGRESSIVE BMWs ==================== -->
+        <!-- ==================== 8. 4 AGGRESSIVE (8 SECTIONS + ARRAY CARDS) ==================== -->
         <section id="aggressive" class="page-section">
-            <div class="glass-box">
-                <div class="model-showcase">
+            <div class="box-glass rounded-[28px] p-6 sm:p-11 backdrop-blur-xl border shadow-2xl space-y-9">
+                <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
                     <div>
-                        <span class="tag">PURE ADRENALINE & STANCE</span>
-                        <h1>4 ყველაზე აგრესიული BMW</h1>
-                        <p class="subtitle">
-                            აგრესიული ვიზუალი, ფართო ფრთები, მკვეთრი ხაზები და ველური ხასიათი — ეს 4 მოდელი გამოირჩევა როგორც გარეგნობით, ისე ტრეკზე ქცევით.
-                        </p>
-                        <div class="btn-group">
+                        <span class="pill-tag">SECTION 01 • STANCE</span>
+                        <h1 class="font-heading text-3xl sm:text-5xl font-black mb-4">4 ყველაზე აგრესიული BMW</h1>
+                        <p class="muted-text leading-relaxed mb-6">მკვეთრი ხაზები, ფართო ფრთები და M-ხასიათი.</p>
+                        <div class="flex flex-wrap gap-3">
                             <a href="#racing" class="glow-btn">← წინა: სად ვირბოლოთ</a>
-                            <a href="#home" class="glow-btn">მთავარ გვერდზე →</a>
+                            <a href="#home" class="glow-btn">მთავარზე →</a>
                         </div>
                     </div>
-                    <img src=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShCg876Z7FWn-HTHNweX8m5l2UiDVpOtwYYLJZuEfogA&s=10" alt="Aggressive BMW">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSc7O7zOrcsMFlJ_KElFjzQkD5LSXFL2Sv-gZS09KtRpg&s=10" alt="Aggressive BMW" class="w-full h-[320px] object-cover rounded-2xl border border-soft shadow-xl">
                 </div>
 
-                <!-- Section 1: The 4 Aggressive BMWs -->
-                <div class="bmw-extra-section">
-                    <span class="tag">SECTION 01 • TOP 4 AGGRESSIVE</span>
-                    <h2 class="section-subtitle">4 გამორჩეული აგრესიული მოდელი</h2>
-                    <div class="variants-grid">
-                        <div class="variant-card highlight-card">
-                            <div class="variant-header">
-                                <h3>1. BMW M4 CSL</h3>
-                                <span class="hp-pill">550 ცხ.ძ.</span>
-                            </div>
-                            <p>მკვეთრი აეროდინამიკა, წითელი აქცენტები, ლაზერული/სტილური ფარები და ტრეკზე ორიენტირებული მსუბუქი კონსტრუქცია — ერთ-ერთი ყველაზე მრისხანე თანამედროვე M.</p>
-                        </div>
-
-                        <div class="variant-card">
-                            <div class="variant-header">
-                                <h3>2. BMW M3 F80 Competition</h3>
-                                <span class="hp-pill">450 ცხ.ძ.</span>
-                            </div>
-                            <p>დაბალი დგომით, გაბერილი უკანა ფრთებით, 20-დუიმიანი დისკებითა და S55-ის ხმით F80 დღემდე ქუჩისა და დრიფტის ერთ-ერთ ყველაზე აგრესიულ სედანად რჩება.</p>
-                        </div>
-
-                        <div class="variant-card">
-                            <div class="variant-header">
-                                <h3>3. BMW M5 F90 CS</h3>
-                                <span class="hp-pill">635 ცხ.ძ.</span>
-                            </div>
-                            <p>ბრინჯაოსფერი/ოქროსფერი დეტალები, ყვითელი DRL განათება, კარბონის კაპოტი და 635 ცხ.ძ. — აგრესიული სისწრაფე ოთხკარიან ფორმატში.</p>
-                        </div>
-
-                        <div class="variant-card">
-                            <div class="variant-header">
-                                <h3>4. BMW M2 (F87 / G87)</h3>
-                                <span class="hp-pill">კომპაქტური მონსტრი</span>
-                            </div>
-                            <p>მოკლე ბაზა, განიერი კალთები და მკვეთრი პროპორციები — კომპაქტური ზომის გამო განსაკუთრებით ცოცხალ და აგრესიულ ემოციას იძლევა.</p>
-                        </div>
-                    </div>
+                <div class="pt-7 border-t border-soft">
+                    <span class="pill-tag">SECTION 02 • ARRAY CARDS</span>
+                    <h2 class="font-heading text-2xl font-bold mb-4">4 გამორჩეული მოდელი (მასივიდან)</h2>
+                    <div id="aggressive-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
                 </div>
 
-                <!-- Section 2: What Makes Them Aggressive -->
-                <div class="bmw-extra-section">
-                    <span class="tag">SECTION 02 • AGGRESSION DNA</span>
-                    <h2 class="section-subtitle">რა ქმნის ამ აგრესიულ იერს?</h2>
-                    <div class="modes-grid">
-                        <div class="mode-box">
-                            <strong>განიერი თაღები და დგომა</strong>
-                            <p>დაბალი კლირენსი და ფართო საბურავები ავტომობილს „მიწაზე მიკრულ“ და მზადყოფნაში მყოფ იერს აძლევს.</p>
-                        </div>
-                        <div class="mode-box">
-                            <strong>ჰაერის მიმღებები და გამონაბოლქვი</strong>
-                            <p>დიდი ჰაერის არხები ძრავისა და მუხრუჭების გასაგრილებლად და ოთხმაგი M გამონაბოლქვი სპორტულ ხასიათს უსვამს ხაზს.</p>
-                        </div>
-                    </div>
-                </div>
+                <div class="pt-7 border-t border-soft grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-6 items-center"><div><span class="pill-tag">SECTION 03 • ARCHES</span><h2 class="font-heading text-2xl font-bold mb-2">განიერი თაღები</h2><p class="muted-text">დაბალი დგომა და ფართო საბურავები.</p></div><img src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=900&q=85" alt="BMW Arches" class="w-full h-[210px] object-cover rounded-2xl border border-soft"></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 04 • EXHAUST</span><h2 class="font-heading text-2xl font-bold mb-2">ოთხმაგი გამონაბოლქვი</h2><p class="muted-text">მკაფიო აკუსტიკა.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 05 • AERO</span><h2 class="font-heading text-2xl font-bold mb-2">სპლიტერი და დიფუზორი</h2><p class="muted-text">ფუნქციური აეროდინამიკა.</p></div>
+                <div class="pt-7 border-t border-soft grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-6 items-center"><img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=85" alt="BMW Grilles" class="w-full h-[210px] object-cover rounded-2xl border border-soft"><div><span class="pill-tag">SECTION 06 • GRILLES</span><h2 class="font-heading text-2xl font-bold mb-2">აგრესიული ცხაურა</h2><p class="muted-text">ჰაერის მაქსიმალური ნაკადი.</p></div></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 07 • LIGHTING</span><h2 class="font-heading text-2xl font-bold mb-2">DRL ხელწერა</h2><p class="muted-text">მარტივად ცნობადი განათება.</p></div>
+                <div class="pt-7 border-t border-soft"><span class="pill-tag">SECTION 08 • STANCE</span><h2 class="font-heading text-2xl font-bold mb-2">დაბალი კლირენსი</h2><p class="muted-text">მზადყოფნა ტრეკისთვის.</p></div>
             </div>
         </section>
     </main>
 
-    <footer>
+    <footer class="text-center p-5 muted-text text-sm">
         © 2026 BMW M-Series | Created by Lazare |
-        <a href="https://github.com/lazarebarbakadze32-cell/Lazares-Project-B" target="_blank" rel="noopener">GitHub</a> •
-        <a href="https://app.netlify.com" target="_blank" rel="noopener">Netlify</a>
+        <a href="https://github.com/lazarebarbakadze32-cell/Lazares-Project-B" target="_blank" rel="noopener" class="accent-text hover:underline">GitHub</a> •
+        <a href="https://app.netlify.com" target="_blank" rel="noopener" class="accent-text hover:underline">Netlify</a>
     </footer>
 
     <script src="script.js"></script>

@@ -1,120 +1,146 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const htmlEl = document.documentElement;
     const pages = document.querySelectorAll('.page-section');
     const navButtons = document.querySelectorAll('.nav-btn');
     const links = document.querySelectorAll('a[href^="#"]');
     const menuToggle = document.getElementById('menu-toggle');
-    const navLinks = document.getElementById('nav-links');
-    const themeToggle = document.getElementById('theme-toggle');
+    const mobileNavLinks = document.getElementById('mobile-nav-links');
+    const themeButtons = document.querySelectorAll('.theme-toggle-btn');
 
     const bgClasses = {
-        'home': 'bg-home',
-        'm3': 'bg-m3',
-        'm5f90': 'bg-m5f90',
-        'm5f10': 'bg-m5f10',
-        'fastest': 'bg-fastest',
-        'priciest': 'bg-priciest',
-        'racing': 'bg-racing',
-        'aggressive': 'bg-aggressive'
+        home: 'bg-home',
+        m3: 'bg-m3',
+        m5f90: 'bg-m5f90',
+        m5f10: 'bg-m5f10',
+        fastest: 'bg-fastest',
+        priciest: 'bg-priciest',
+        racing: 'bg-racing',
+        aggressive: 'bg-aggressive'
     };
 
-    const savedTheme = localStorage.getItem('bmw-theme') === 'light' ? 'theme-light' : 'theme-dark';
-    let currentTheme = savedTheme;
+    // Scroll progress bar
+    const progressBar = document.createElement('div');
+    progressBar.id = 'scroll-progress';
+    document.body.prepend(progressBar);
 
-    function applyTheme(themeClass) {
-        currentTheme = themeClass;
-        localStorage.setItem('bmw-theme', themeClass === 'theme-light' ? 'light' : 'dark');
-        document.body.classList.remove('theme-dark', 'theme-light');
-        document.body.classList.add(themeClass);
-        if (themeToggle) {
-            themeToggle.textContent = themeClass === 'theme-light' ? '🌙 Dark Mode' : '☀️ Light Mode';
-        }
+    // Back to top button
+    const backToTop = document.createElement('button');
+    backToTop.id = 'back-to-top';
+    backToTop.type = 'button';
+    backToTop.setAttribute('aria-label', 'Back to top');
+    backToTop.textContent = '↑';
+    document.body.appendChild(backToTop);
+
+    function updateScrollUI() {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+        progressBar.style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
+        backToTop.classList.toggle('visible', window.scrollY > 360);
+    }
+
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    let isLight = localStorage.getItem('bmw-theme') === 'light';
+
+    function applyTheme(lightMode) {
+        isLight = lightMode;
+        localStorage.setItem('bmw-theme', lightMode ? 'light' : 'dark');
+        htmlEl.classList.toggle('dark', !lightMode);
+        themeButtons.forEach((btn) => {
+            btn.textContent = lightMode ? '🌙 Dark Mode' : '☀️ Light Mode';
+        });
     }
 
     function switchPage(pageId) {
-        if (!bgClasses[pageId]) {
-            pageId = 'home';
-        }
+        const targetId = bgClasses[pageId] ? pageId : 'home';
+        pages.forEach((page) => page.classList.remove('active'));
+        const targetPage = document.getElementById(targetId);
+        if (targetPage) targetPage.classList.add('active');
 
-        pages.forEach(page => page.classList.remove('active'));
-        const targetPage = document.getElementById(pageId);
-        if (targetPage) {
-            targetPage.classList.add('active');
-        }
-
-        navButtons.forEach(btn => {
-            btn.classList.remove('active');
-            if (btn.getAttribute('href') === `#${pageId}`) {
-                btn.classList.add('active');
-            }
+        navButtons.forEach((btn) => {
+            btn.classList.toggle('active', btn.getAttribute('href') === `#${targetId}`);
         });
 
-        document.body.className = `${bgClasses[pageId]} ${currentTheme}`;
+        Object.values(bgClasses).forEach((cls) => document.body.classList.remove(cls));
+        document.body.classList.add(bgClasses[targetId]);
 
-        if (navLinks) navLinks.classList.remove('open');
+        if (mobileNavLinks) mobileNavLinks.classList.remove('open');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(updateScrollUI, 120);
     }
 
-    if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
-            const nextTheme = currentTheme === 'theme-light' ? 'theme-dark' : 'theme-light';
-            applyTheme(nextTheme);
-        });
-    }
+    themeButtons.forEach((btn) => btn.addEventListener('click', () => applyTheme(!isLight)));
 
-    links.forEach(link => {
+    links.forEach((link) => {
         link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (!href || !href.startsWith('#')) return;
             e.preventDefault();
-            const targetId = link.getAttribute('href').replace('#', '');
-            if (window.location.hash !== `#${targetId}`) {
-                window.location.hash = targetId;
-            }
+            const targetId = href.slice(1);
+            if (window.location.hash !== `#${targetId}`) window.location.hash = targetId;
             switchPage(targetId);
         });
     });
 
-    window.addEventListener('hashchange', () => {
-        const currentHash = window.location.hash.replace('#', '');
-        switchPage(currentHash);
-    });
+    window.addEventListener('hashchange', () => switchPage(window.location.hash.replace('#', '')));
 
-    if (menuToggle && navLinks) {
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
-        });
+    if (menuToggle && mobileNavLinks) {
+        menuToggle.addEventListener('click', () => mobileNavLinks.classList.toggle('open'));
     }
 
-    applyTheme(currentTheme);
+    applyTheme(isLight);
 
     const initialHash = window.location.hash.replace('#', '');
-    if (initialHash && bgClasses[initialHash]) {
-        switchPage(initialHash);
+    if (initialHash && bgClasses[initialHash]) switchPage(initialHash);
+    updateScrollUI();
+
+    const aggressiveCars = [
+        { title: '1. BMW M4 CSL', badge: '550 ცხ.ძ.', description: 'წითელი აქცენტები, კარბონის აეროდინამიკა და ტრეკზე ორიენტირებული კონსტრუქცია.', highlighted: true },
+        { title: '2. BMW M3 F80 Competition', badge: '450 ცხ.ძ.', description: 'გაბერილი უკანა ფრთები, 20-დუიმიანი დისკები და S55-ის ხმა.', highlighted: false },
+        { title: '3. BMW M5 F90 CS', badge: '635 ცხ.ძ.', description: 'ყვითელი DRL განათება, ბრინჯაოსფერი დეტალები და 635 ცხ.ძ.', highlighted: false },
+        { title: '4. BMW M2 (F87 / G87)', badge: 'Compact Beast', description: 'მოკლე ბაზა, განიერი კალთები და მკვეთრი პროპორციები.', highlighted: false }
+    ];
+
+    const aggressiveContainer = document.getElementById('aggressive-cards-container');
+    if (aggressiveContainer) {
+        aggressiveContainer.innerHTML = aggressiveCars
+            .map((car) => `
+                <div class="aggressive-card ${car.highlighted ? 'highlighted' : ''}">
+                    <div class="aggressive-card-top">
+                        <h3 class="aggressive-card-title">${car.title}</h3>
+                        <span class="aggressive-card-badge">${car.badge}</span>
+                    </div>
+                    <p class="aggressive-card-desc">${car.description}</p>
+                </div>
+            `)
+            .join('');
     }
 
-    const forms = document.querySelectorAll('.form-card');
-    forms.forEach((form) => {
+    document.querySelectorAll('.form-card').forEach((form) => {
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-            const title = form.querySelector('h3')?.textContent?.trim() || 'Form';
+            const passInput = form.querySelector('input[type="password"]');
             const clickedBtn = e.submitter?.textContent?.trim();
-
-            let msgText = `${title} — წარმატებით გაიგზავნა!`;
-            if (clickedBtn === 'Register') {
-                msgText = 'რეგისტრაცია (Register) წარმატებით შესრულდა!';
-            } else if (clickedBtn === 'Log in') {
-                msgText = 'შესვლა (Log in) წარმატებით შესრულდა!';
-            } else if (clickedBtn === 'Send Message') {
-                msgText = 'შეტყობინება (Contact Us) წარმატებით გაიგზავნა!';
-            }
 
             let statusEl = form.querySelector('.form-status');
             if (!statusEl) {
                 statusEl = document.createElement('p');
-                statusEl.className = 'form-status';
-                statusEl.style.marginTop = '8px';
-                statusEl.style.fontSize = '0.92rem';
-                statusEl.style.color = '#00a8e8';
+                statusEl.className = 'form-status mt-2 text-sm font-semibold accent-text';
                 form.appendChild(statusEl);
             }
+
+            if (passInput && passInput.value.trim().length < 4) {
+                statusEl.style.color = '#e63946';
+                statusEl.textContent = 'პაროლი უნდა იყოს მინიმუმ 4 სიმბოლო.';
+                return;
+            }
+
+            statusEl.style.color = '';
+            let msgText = 'წარმატებით გაიგზავნა!';
+            if (clickedBtn === 'Register') msgText = 'რეგისტრაცია წარმატებით შესრულდა!';
+            else if (clickedBtn === 'Log in') msgText = 'შესვლა წარმატებით შესრულდა!';
+            else if (clickedBtn === 'Send Message') msgText = 'შეტყობინება გაიგზავნა!';
 
             statusEl.textContent = msgText;
             form.reset();
